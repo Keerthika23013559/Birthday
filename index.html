@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A Little Surprise For You ❤️</title>
 
 <style>
@@ -129,27 +130,7 @@ button:hover {
   border-radius: 20px;
   max-width: 350px;
   margin: 20px auto;
-}
-
-audio {
-  width: 100%;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-  max-width: 500px;
-  margin: 20px auto;
-}
-
-.gallery img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border: 7px solid white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px #e9a2ba;
+  box-shadow: 0 5px 15px #e9a2ba;
 }
 
 .letter {
@@ -204,10 +185,6 @@ audio {
 @media(max-width:450px) {
   h1 { font-size: 26px; }
 
-  .gallery img {
-    height: 165px;
-  }
-
   .gift {
     padding: 16px 4px;
   }
@@ -216,6 +193,12 @@ audio {
 </head>
 
 <body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio controls>
+    <source src="https://github.com/Keerthika23013559/Birthday/raw/refs/heads/main/birthday%20song.mp4" type="audio/mp4">
+</audio>
 
 <!-- PAGE 1: WELCOME -->
 
@@ -248,25 +231,21 @@ audio {
     Open them one by one! 💌
   </p>
 
-  
+  <!-- MUSIC PLAYER -->
 
-<div class="music-player">
+  <div class="music-player">
 
     <h3>🎵 A Song For You ❤️</h3>
 
     <p>Our special song for you 🥹</p>
 
-    <video id="backgroundSong" loop playsinline hidden>
-        <source src="C:\Users\keert\OneDrive\Desktop\his\video\WhatsApp Video 2026-12-07 at 1.23.22 PM.mp4" type="video/mp4">
-    </video>
-
     <button onclick="toggleMusic()" id="musicButton">
-        ▶ Play Background Music ❤️
+      ▶ Play Background Music ❤️
     </button>
 
-</div>
+    <p id="musicStatus">Music is paused</p>
 
-
+  </div>
 
   <h2>Open Your 21 Gifts 🎁</h2>
 
@@ -286,13 +265,6 @@ audio {
 
   <button onclick="goToPage('welcome')">
     ← Back
-  </button> 
-
-</section>
-
-
-  <button onclick="goToPage('giftsPage')">
-    ← Back
   </button>
 
   <button onclick="goToPage('letterPage')">
@@ -302,8 +274,7 @@ audio {
 </section>
 
 
-
-<!-- PAGE 4: LOVE LETTER -->
+<!-- PAGE 3: LOVE LETTER -->
 
 <section id="letterPage" class="page">
 
@@ -348,7 +319,7 @@ audio {
 
   </div>
 
-  <button onclick="goToPage('galleryPage')">
+  <button onclick="goToPage('giftsPage')">
     ← Back
   </button>
 
@@ -359,7 +330,7 @@ audio {
 </section>
 
 
-<!-- PAGE 5: BIRTHDAY SURPRISE -->
+<!-- PAGE 4: BIRTHDAY SURPRISE -->
 
 <section id="finalPage" class="page">
 
@@ -396,7 +367,7 @@ audio {
 </section>
 
 
-<!-- PAGE 6: A LITTLE LOVE LETTER -->
+<!-- PAGE 5: FINAL LOVE MESSAGE -->
 
 <section id="lovePage" class="page">
 
@@ -511,26 +482,42 @@ const wishes = [
   "No matter what the future holds, I am grateful you came into my life. I just wish to see you happy, always. ❤️🫂"
 
 ];
+
+
+// MUSIC PLAYER
+
 const backgroundSong = document.getElementById("backgroundSong");
 
 function toggleMusic() {
 
-    if (backgroundSong.paused) {
+  if (backgroundSong.paused) {
 
-        backgroundSong.play().then(() => {
-            document.getElementById("musicButton").innerText =
-                "⏸ Pause Background Music ❤️";
-        }).catch(() => {
-            alert("Please check your video file.");
-        });
+    backgroundSong.play().then(() => {
 
-    } else {
+      document.getElementById("musicButton").innerText =
+        "⏸ Pause Background Music ❤️";
 
-        backgroundSong.pause();
+      document.getElementById("musicStatus").innerText =
+        "Now playing your special song ❤️";
 
-        document.getElementById("musicButton").innerText =
-            "▶ Play Background Music ❤️";
-    }
+    }).catch(() => {
+
+      alert("Music could not be played. Please check birthday-song.mp3.");
+
+    });
+
+  } else {
+
+    backgroundSong.pause();
+
+    document.getElementById("musicButton").innerText =
+      "▶ Play Background Music ❤️";
+
+    document.getElementById("musicStatus").innerText =
+      "Music is paused";
+
+  }
+
 }
 
 
@@ -585,6 +572,7 @@ function closeWish() {
 
 
 // CHANGE PAGES
+// MUSIC CONTINUES PLAYING BETWEEN PAGES
 
 function goToPage(pageId) {
 
@@ -604,9 +592,7 @@ function goToPage(pageId) {
   });
 
   if (pageId === "giftsPage") {
-
     makeHearts();
-
   }
 
 }
@@ -616,7 +602,7 @@ function goToPage(pageId) {
 
 function makeHearts() {
 
-  for(let i=0; i<18; i++) {
+  for(let i = 0; i < 18; i++) {
 
     let heart = document.createElement("div");
 
@@ -643,7 +629,7 @@ function celebrate() {
 
   goToPage("finalPage");
 
-  for(let i=0; i<100; i++) {
+  for(let i = 0; i < 100; i++) {
 
     let confetti = document.createElement("div");
 
