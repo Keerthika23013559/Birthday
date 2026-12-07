@@ -54,9 +54,17 @@ button:hover {
 }
 
 @keyframes pageFade {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+/* WELCOME PAGE */
 
 #welcome {
   justify-content: center;
@@ -76,6 +84,8 @@ button:hover {
 @keyframes beat {
   50% { transform: scale(1.2); }
 }
+
+/* GIFTS */
 
 .gifts {
   display: grid;
@@ -118,6 +128,8 @@ button:hover {
   display: none !important;
 }
 
+/* MUSIC PLAYER */
+
 .music-player {
   background: white;
   padding: 18px;
@@ -126,6 +138,8 @@ button:hover {
   margin: 20px auto;
   box-shadow: 0 5px 15px #e9a2ba;
 }
+
+/* LETTER */
 
 .letter {
   background: #fffafa;
@@ -146,6 +160,8 @@ button:hover {
   font-size: 90px;
 }
 
+/* FLOATING HEARTS */
+
 .heart {
   position: fixed;
   bottom: -30px;
@@ -160,6 +176,8 @@ button:hover {
     opacity: 0;
   }
 }
+
+/* CONFETTI */
 
 .confetti {
   position: fixed;
@@ -187,9 +205,10 @@ button:hover {
 
 <!-- BACKGROUND MUSIC -->
 
-<audio id="backgroundSong" loop>
+<audio id="backgroundSong" loop preload="auto">
   <source src="https://github.com/Keerthika23013559/Birthday/raw/refs/heads/main/birthday%20song.mp4" type="audio/mp4">
 </audio>
+
 
 <!-- PAGE 1: WELCOME -->
 
@@ -210,6 +229,7 @@ button:hover {
 
 </section>
 
+
 <!-- PAGE 2: 21 GIFTS -->
 
 <section id="giftsPage" class="page">
@@ -220,6 +240,8 @@ button:hover {
     Every gift contains a little wish from me.<br>
     Open them one by one! 💌
   </p>
+
+  <!-- MUSIC PLAYER -->
 
   <div class="music-player">
 
@@ -251,13 +273,16 @@ button:hover {
 
   <p id="progress">0 / 21 Gifts Opened</p>
 
-  <button onclick="goToPage('welcome')">← Back</button>
+  <button onclick="goToPage('welcome')">
+    ← Back
+  </button>
 
   <button onclick="goToPage('letterPage')">
     Next: A Little Letter 💌 →
   </button>
 
 </section>
+
 
 <!-- PAGE 3: LOVE LETTER -->
 
@@ -304,13 +329,16 @@ button:hover {
 
   </div>
 
-  <button onclick="goToPage('giftsPage')">← Back</button>
+  <button onclick="goToPage('giftsPage')">
+    ← Back
+  </button>
 
   <button onclick="goToPage('finalPage')">
     Open Your Final Surprise 🎆 →
   </button>
 
 </section>
+
 
 <!-- PAGE 4: BIRTHDAY SURPRISE -->
 
@@ -322,11 +350,15 @@ button:hover {
 
   <h2>May All Your Dreams Come True!</h2>
 
-  <p>You deserve every beautiful thing in this world.</p>
+  <p>
+    You deserve every beautiful thing in this world.
+  </p>
 
   <h1>Happy Birthday! 🥳❤️</h1>
 
-  <p>21 wishes, countless memories and one special person. 💗</p>
+  <p>
+    21 wishes, countless memories and one special person. 💗
+  </p>
 
   <div class="big-heart">💖</div>
 
@@ -338,9 +370,12 @@ button:hover {
     One Last Message For You ❤️ →
   </button>
 
-  <button onclick="goToPage('letterPage')">← Back</button>
+  <button onclick="goToPage('letterPage')">
+    ← Back
+  </button>
 
 </section>
+
 
 <!-- PAGE 5: FINAL LOVE MESSAGE -->
 
@@ -383,9 +418,13 @@ button:hover {
       to you. You mean more to me than I can ever explain.
     </p>
 
-    <h1 style="text-align:center;">First and last…</h1>
+    <h1 style="text-align:center;">
+      First and last…
+    </h1>
 
-    <h1 style="text-align:center;">I LOVE YOU SO MUCH! ❤️🥹</h1>
+    <h1 style="text-align:center;">
+      I LOVE YOU SO MUCH! ❤️🥹
+    </h1>
 
     <p style="text-align:center;">
       Every day, my heart finds another reason to love you.
@@ -403,81 +442,20 @@ button:hover {
 
 </section>
 
+
 <script>
 
 // BACKGROUND MUSIC
 
 const backgroundSong = document.getElementById("backgroundSong");
 
-let musicStarted = false;
-
-function startMusic() {
-
-  if (!musicStarted) {
-
-    backgroundSong.play().then(() => {
-
-      musicStarted = true;
-
-      document.getElementById("musicButton").innerText =
-        "⏸ Pause Background Music ❤️";
-
-      document.getElementById("musicStatus").innerText =
-        "Now playing your special song ❤️";
-
-    }).catch(() => {
-      console.log("Waiting for another interaction.");
-    });
-
-  }
-
-}
-
-// FIRST TOUCH OR CLICK STARTS MUSIC
-
-document.addEventListener("click", startMusic, { once: true });
-
-document.addEventListener("touchstart", startMusic, { once: true });
-
-
-// 21 BIRTHDAY WISHES
-
-const wishes = [
-
-  "I wish you endless happiness, today and always. ❤️",
-  "May all your dreams turn into reality. ✨",
-  "Never lose your beautiful smile. 🥹",
-  "I wish you success in everything you do.",
-  "May life give you everything your heart wishes for.",
-  "Stay healthy and happy always.",
-  "May genuine people always surround you.",
-  "I hope you achieve everything you dream of.",
-  "May every difficult day lead to a beautiful beginning.",
-  "I wish you unlimited reasons to smile.",
-  "I hope you never feel alone.",
-  "May you receive all the love and care you deserve.",
-  "I wish you unforgettable memories.",
-  "Never stop believing in yourself.",
-  "May your hard work bring you success.",
-  "Find happiness in even the smallest things.",
-  "May your future be brighter than your expectations.",
-  "I wish to see you achieve every dream.",
-  "Never forget how special you are to me.",
-  "May our bond always stay filled with beautiful memories.",
-  "No matter what the future holds, I am grateful you came into my life. I just wish to see you happy, always. ❤️🫂"
-
-];
-
-
-// MUSIC PLAYER BUTTON
-
 function toggleMusic() {
 
   if (backgroundSong.paused) {
 
-    backgroundSong.play().then(() => {
+    backgroundSong.volume = 0.7;
 
-      musicStarted = true;
+    backgroundSong.play().then(() => {
 
       document.getElementById("musicButton").innerText =
         "⏸ Pause Background Music ❤️";
@@ -485,17 +463,17 @@ function toggleMusic() {
       document.getElementById("musicStatus").innerText =
         "Now playing your special song ❤️";
 
-    }).catch(() => {
+    }).catch(error => {
 
-      alert("Music could not be played. Please check your song link.");
+      alert("Song could not be played. Please check your song link.");
+
+      console.log("Music error:", error);
 
     });
 
   } else {
 
     backgroundSong.pause();
-
-    musicStarted = false;
 
     document.getElementById("musicButton").innerText =
       "▶ Play Background Music ❤️";
@@ -508,7 +486,17 @@ function toggleMusic() {
 }
 
 
-// UPDATE MUSIC BUTTON WHEN SONG ENDS OR PAUSES
+// UPDATE MUSIC STATUS
+
+backgroundSong.addEventListener("play", () => {
+
+  document.getElementById("musicButton").innerText =
+    "⏸ Pause Background Music ❤️";
+
+  document.getElementById("musicStatus").innerText =
+    "Now playing your special song ❤️";
+
+});
 
 backgroundSong.addEventListener("pause", () => {
 
@@ -519,6 +507,55 @@ backgroundSong.addEventListener("pause", () => {
     "Music is paused";
 
 });
+
+
+// 21 BIRTHDAY WISHES
+
+const wishes = [
+
+  "I wish you endless happiness, today and always. ❤️",
+
+  "May all your dreams turn into reality. ✨",
+
+  "Never lose your beautiful smile. 🥹",
+
+  "I wish you success in everything you do.",
+
+  "May life give you everything your heart wishes for.",
+
+  "Stay healthy and happy always.",
+
+  "May genuine people always surround you.",
+
+  "I hope you achieve everything you dream of.",
+
+  "May every difficult day lead to a beautiful beginning.",
+
+  "I wish you unlimited reasons to smile.",
+
+  "I hope you never feel alone.",
+
+  "May you receive all the love and care you deserve.",
+
+  "I wish you unforgettable memories.",
+
+  "Never stop believing in yourself.",
+
+  "May your hard work bring you success.",
+
+  "Find happiness in even the smallest things.",
+
+  "May your future be brighter than your expectations.",
+
+  "I wish to see you achieve every dream.",
+
+  "Never forget how special you are to me.",
+
+  "May our bond always stay filled with beautiful memories.",
+
+  "No matter what the future holds, I am grateful you came into my life. I just wish to see you happy, always. ❤️🫂"
+
+];
 
 
 // CREATE 21 GIFT BOXES
@@ -576,7 +613,9 @@ function closeWish() {
 function goToPage(pageId) {
 
   document.querySelectorAll(".page").forEach(page => {
+
     page.classList.remove("active");
+
   });
 
   document.getElementById(pageId).classList.add("active");
